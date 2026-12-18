@@ -53,10 +53,6 @@ RCT_EXPORT_METHOD(setState:(nonnull NSNumber *)reactTag state:(nonnull NSNumber 
     [RCTGstPlayerController enqueuePipelineState:(GstState)[_state intValue]];
 }
 
-RCT_EXPORT_METHOD(stopImageCapture:(nonnull NSNumber *)reactTag){
-    [self->playerController stopImageCapture];
-}
-
 RCT_EXPORT_METHOD(startRecording:(nonnull NSNumber *)reactTag
                   path:(nonnull NSString *)path
                   videoEventPreLength:(nonnull NSNumber *)videoEventPreLength
