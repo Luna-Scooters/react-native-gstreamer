@@ -33,10 +33,7 @@ export default class GstPlayer extends React.Component {
     }
 
     appStateChanged = (nextAppState) => {
-        if (nextAppState !== 'active') {
-            this.stopImageCapture()
-        } 
-        else if (this.appState.match(/inactive|background/) && this.lastRequestedState === GstState.PLAYING) {
+        if (nextAppState === 'active' && this.appState.match(/inactive|background/) && this.lastRequestedState === GstState.PLAYING) {
             this.play()
         }
         this.appState = nextAppState
@@ -128,14 +125,6 @@ export default class GstPlayer extends React.Component {
         this.setGstState(GstState.READY)
     }
 
-    stopImageCapture() {
-        UIManager.dispatchViewManagerCommand(
-            this.playerHandle,
-            UIManager.RCTGstPlayer.Commands.stopImageCapture,
-            []
-        )
-    }
-
     startRecording(path, videoEventPreLength, videoEventPostLength) {
         UIManager.dispatchViewManagerCommand(
             this.playerHandle,
@@ -208,7 +197,6 @@ GstPlayer.propTypes = {
     play: PropTypes.func,
     pause: PropTypes.func,
     stop: PropTypes.func,
-    stopImageCapture: PropTypes.func,
     startRecording: PropTypes.func,
     stopRecording: PropTypes.func,
     saveEvent: PropTypes.func,

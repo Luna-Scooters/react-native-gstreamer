@@ -10,7 +10,7 @@ import java.util.Map;
 public enum Command {
 
     // callable methods from JS
-    setState, stopImageCapture, startRecording, stopRecording, saveEvent;
+    setState, startRecording, stopRecording, saveEvent;
 
     // Index for js association
     private int index;
